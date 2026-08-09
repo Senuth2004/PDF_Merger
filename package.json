@@ -1,0 +1,51 @@
+{
+  "name": "pdf-merge-queue",
+  "version": "1.0.0",
+  "description": "Private desktop PDF and image merger for Windows",
+  "main": "src/main.js",
+  "author": "PDF Merge Queue",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis",
+    "pack": "electron-builder --win dir"
+  },
+  "dependencies": {
+    "pdf-lib": "^1.17.1"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.pdfmerge.queue",
+    "productName": "PDF Merge Queue",
+    "artifactName": "PDF-Merge-Queue-Setup-${version}.${ext}",
+    "files": [
+      "src/main.js",
+      "src/pdf_merger.html",
+      "node_modules/pdf-lib/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "verifyUpdateCodeSignature": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "PDF Merge Queue"
+    }
+  }
+}
